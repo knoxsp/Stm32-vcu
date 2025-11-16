@@ -37,6 +37,8 @@ uint16_t frontLeft = 0;
 uint16_t frontRight = 0;
 uint16_t rearLeft = 0;
 uint16_t rearRight = 0;
+uint16_t wheelSpeedOffset = 10000;
+
 
 #define WHEEL_CAN_ID 0x4B0
 //The ODO is updated by relaying data from 0x4c0 to 0x420
@@ -133,11 +135,10 @@ void MAZDA_RX8::handleWheelSpeedMsg(uint32_t data[2]) //Read wheel speeds to upd
 {
 
     uint8_t* bytes = (uint8_t*)data;// arrgghhh this converts the two 32bit array into bytes. See comments are useful:)
-
-    frontLeft = (bytes[0] * 256) + bytes[1];
-    frontRight = (bytes[2] * 256) + bytes[3];
-    rearLeft = (bytes[4] * 256) + bytes[5];
-    rearRight = (bytes[6] * 256) + bytes[7];
+    frontLeft = (bytes[0] * 256) + bytes[1] - wheelSpeedOffset;
+    frontRight = (bytes[2] * 256) + bytes[3] - wheelSpeedOffset;
+    rearLeft = (bytes[4] * 256) + bytes[5] - wheelSpeedOffset;
+    rearRight = (bytes[6] * 256) + bytes[7] - wheelSpeedOffset;
 
     //Going to check front wheel speeds for any issues, ignoring the rears due to problems created by wheelspin
     if (frontLeft - frontRight > 500 || frontLeft - frontRight < -500)  //more than 5kph difference in wheel speed
@@ -313,6 +314,7 @@ void MAZDA_RX8::sendTractionControlMessages(){
 }
 
 void MAZDA_RX8::updatePCM(){
+    /*update the power control module (PCM)*/
     engineRPM = Param::GetInt(Param::speed)*3.85;
     throttlePedal = Param::GetInt(Param::potnom)*2;
 
