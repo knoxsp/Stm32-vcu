@@ -150,6 +150,8 @@ void MAZDA_RX8::handleWheelSpeedMsg(uint32_t data[2]) //Read wheel speeds to upd
     {
         vehicleSpeed = ((frontLeft + frontRight) / 2) / 100; //Get average of front two wheels.
     }
+
+     Param::SetFloat(Param::Veh_Speed, vehicleSpeed); // vehicle speed in kph
 }
 
 void MAZDA_RX8::Task100Ms()     // Send CAN messages on Various ID's
