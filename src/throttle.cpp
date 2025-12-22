@@ -150,24 +150,24 @@ float Throttle::CalcThrottle(int potval, int potIdx, bool brkpedal)
         speed *= -1;
     }
 
-    //limiting speed change rate
-    if(ABS(speed-SpeedFiltered)>ThrotRpmFilt)
-    {
-        if(speed > SpeedFiltered)
-        {
-            SpeedFiltered +=  ThrotRpmFilt;
-        }
-        else
-        {
-            SpeedFiltered -=  ThrotRpmFilt;
-        }
-    }
-    else
-    {
-        SpeedFiltered = speed;
-    }
+    // //limiting speed change rate
+    // if(ABS(speed-SpeedFiltered)>ThrotRpmFilt)
+    // {
+    //     if(speed > SpeedFiltered)
+    //     {
+    //         SpeedFiltered +=  ThrotRpmFilt;
+    //     }
+    //     else
+    //     {
+    //         SpeedFiltered -=  ThrotRpmFilt;
+    //     }
+    // }
+    // else
+    // {
+    //     SpeedFiltered = speed;
+    // }
 
-    speed = SpeedFiltered;
+    // speed = SpeedFiltered;
 
     ///////////////////////
 
@@ -184,7 +184,7 @@ float Throttle::CalcThrottle(int potval, int potIdx, bool brkpedal)
         }
         else if (speed < regenRpm)
         {
-            potnom = utils::change(speed, regenendRpm, regenRpm, 0, regenBrake);//taper regen according to speed
+            potnom = utils::changeFloat(speed, regenendRpm, regenRpm, 0, regenBrake);//taper regen according to speed
             return potnom;
         }
         else
@@ -218,18 +218,18 @@ float Throttle::CalcThrottle(int potval, int potIdx, bool brkpedal)
     PedalChange = PedalPos - TempAvgPos; //current pedal position compared to average
 
 
-    if(PedalChange < -1.0 )//Check pedal is release compared to last time
-    {
-        PedalReq = -1; //pedal is released enough - Commanding regen or slowing
-    }
-    else if(PedalChange > 1.0 )//Check pedal is increased compared to last time
-    {
-        PedalReq = 1; //pedal pressed - Commanding accelerating - thus always more power
-    }
-    else//pedal not changed
-    {
+    // if(PedalChange < -1.0 )//Check pedal is release compared to last time
+    // {
+    //     PedalReq = -1; //pedal is released enough - Commanding regen or slowing
+    // }
+    // else if(PedalChange > 1.0 )//Check pedal is increased compared to last time
+    // {
+    //     PedalReq = 1; //pedal pressed - Commanding accelerating - thus always more power
+    // }
+    // else//pedal not changed
+    // {
         potnom = TempAvgPos; //use the averaged pedal
-    }
+    // }
 
 
     //Do clever bits for regen and such.
@@ -241,7 +241,7 @@ float Throttle::CalcThrottle(int potval, int potIdx, bool brkpedal)
     }
     else if(speed < regenRpm)
     {
-        regenlim = utils::change(speed, regenendRpm, regenRpm, 0, regenmax);//taper regen according to speed
+        regenlim = utils::changeFloat(speed, regenendRpm, regenRpm, 0, regenmax);//taper regen according to speed
     }
     else
     {
